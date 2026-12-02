@@ -10,7 +10,7 @@ from pythonforandroid.recipe import PyProjectRecipe
 
 
 class AudioinstrumentsRecipe(PyProjectRecipe):
-    version = "0.5.2"
+    version = "0.5.4"
     name = "omnipython-audioinstruments"
     depends = ["omnipython-audiodsp"]
     call_hostpython_via_targetpython = False

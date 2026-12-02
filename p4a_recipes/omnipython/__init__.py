@@ -17,7 +17,7 @@ from pythonforandroid.recipe import PyProjectRecipe
 
 
 class OmnipythonRecipe(PyProjectRecipe):
-    version = "0.8.1"
+    version = "0.8.2"
     name = "omnipython"
     depends = []
     call_hostpython_via_targetpython = False
