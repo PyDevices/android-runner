@@ -7,7 +7,7 @@
 # Options:
 #   -y, --yes, --no-prompt   Keep the current buildozer.spec title (no prompt)
 #   --title NAME             Set the launcher title (no prompt)
-#   --local-modules          Shadow the PyPI wheels with local displaydev/usdl2/audio
+#   --local-modules          Shadow the PyPI wheels with local displaydev/_sdl2/audio
 #                            (same as ANDROID_DEBUG_LOCAL_MODULES=1)
 #   -h, --help               Show this help
 #
@@ -28,7 +28,7 @@
 #   JAVA_HOME           JDK for Android tooling (auto-detected from java on PATH when unset)
 #   ALLOW_CLEAN         Set to 1 to permit clean/distclean args (default: refuse)
 #   ANDROID_DEBUG_LOCAL_MODULES
-#                       Set to 1 to sync local displaydev/, usdl2.py, and
+#                       Set to 1 to sync local displaydev/, _sdl2.py, and
 #                       Android audio modules into p4a_app/ (debug only).
 #                       Default (unset/0): remove those shadows so the PyPI
 #                       omnipython + omnipython-desktop wheels win.
@@ -57,7 +57,7 @@ usage() {
 NO_PROMPT=0
 APP_TITLE=""
 BUILDOZER_ARGS=()
-# 1 = sync local displaydev/usdl2/audio into p4a_app (debug). Default: PyPI only.
+# 1 = sync local displaydev/_sdl2/audio into p4a_app (debug). Default: PyPI only.
 ANDROID_DEBUG_LOCAL_MODULES="${ANDROID_DEBUG_LOCAL_MODULES:-0}"
 
 while [[ $# -gt 0 ]]; do
@@ -252,7 +252,7 @@ clear_android_local_module_shadows() {
     local path
     for path in \
         "$APP_DIR/displaydev" \
-        "$APP_DIR/usdl2.py" \
+        "$APP_DIR/_sdl2.py" \
         "$APP_DIR/audiodev" \
         "$APP_DIR/androidaudio_session.py" \
         "$APP_DIR/sdl2audio.py" \
@@ -286,10 +286,10 @@ sync_android_audio_modules() {
 }
 
 sync_android_display_modules() {
-    # Debug only: shadow the PyPI displaydev / usdl2 (omnipython-desktop).
+    # Debug only: shadow the PyPI displaydev / _sdl2 (omnipython-desktop).
     local hw="${OMNIPYTHON_PRODUCT_ROOT:-$SCRIPT_DIR/../omnipython}"
     local disp_src="$hw/lib/displaydev"
-    local usdl2_src="$hw/drivers/usdl2.py"
+    local sdl2_src="$hw/utils/_sdl2.py"
     if [[ -d "$disp_src" ]]; then
         echo "==> Syncing displaydev from $disp_src -> $APP_DIR/displaydev"
         mkdir -p "$APP_DIR/displaydev"
@@ -303,19 +303,19 @@ sync_android_display_modules() {
     else
         echo "==> Skipping displaydev sync (missing $disp_src)" >&2
     fi
-    if [[ -f "$usdl2_src" ]]; then
-        echo "==> Syncing usdl2 from $usdl2_src -> $APP_DIR"
-        cp -f "$usdl2_src" "$APP_DIR/usdl2.py"
-        require_file "$APP_DIR/usdl2.py" "synced usdl2.py"
+    if [[ -f "$sdl2_src" ]]; then
+        echo "==> Syncing _sdl2 from $sdl2_src -> $APP_DIR"
+        cp -f "$sdl2_src" "$APP_DIR/_sdl2.py"
+        require_file "$APP_DIR/_sdl2.py" "synced _sdl2.py"
     else
-        echo "==> Skipping usdl2 sync (missing $usdl2_src)" >&2
+        echo "==> Skipping _sdl2 sync (missing $sdl2_src)" >&2
     fi
 }
 
 maybe_sync_android_local_modules() {
     case "${ANDROID_DEBUG_LOCAL_MODULES}" in
         1|true|TRUE|yes|YES)
-            echo "==> ANDROID_DEBUG_LOCAL_MODULES=1: syncing local displaydev/usdl2/audio"
+            echo "==> ANDROID_DEBUG_LOCAL_MODULES=1: syncing local displaydev/_sdl2/audio"
             sync_android_audio_modules
             sync_android_display_modules
             ;;
