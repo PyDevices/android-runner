@@ -213,22 +213,22 @@ def _back_pressed():
     global _sdl_events
     if _sdl_events is None:
         try:
-            import usdl2
+            import _sdl2
 
-            usdl2.SDL_InitSubSystem(usdl2.SDL_INIT_VIDEO)
-            _sdl_events = (usdl2, usdl2.SDL_Event())
+            _sdl2.SDL_InitSubSystem(_sdl2.SDL_INIT_VIDEO)
+            _sdl_events = (_sdl2, _sdl2.SDL_Event())
         except Exception:
             traceback.print_exc()
             _sdl_events = False
     if not _sdl_events:
         return False
-    usdl2, event = _sdl_events
+    _sdl2, event = _sdl_events
     hit = False
     try:
-        while usdl2.SDL_PollEvent(event):
-            if event.type == usdl2.SDL_QUIT:
+        while _sdl2.SDL_PollEvent(event):
+            if event.type == _sdl2.SDL_QUIT:
                 hit = True
-            elif event.type == usdl2.SDL_KEYDOWN and event.key.keysym.sym == _K_AC_BACK:
+            elif event.type == _sdl2.SDL_KEYDOWN and event.key.keysym.sym == _K_AC_BACK:
                 hit = True
     except Exception:
         return False

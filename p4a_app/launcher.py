@@ -221,12 +221,13 @@ def _run_button(spec):
 def build_ui():
     """Build the home screen."""
     global _status_lbl
-    import display_driver  # noqa: F401
+    from appdev import lvgl
+    lvgl.start()
     import lvgl as lv
 
     inst = None
     try:
-        inst = display_driver.event_loop.current_instance()
+        inst = lvgl.event_loop.current_instance()
     except Exception:
         pass
     if inst is not None:
@@ -274,10 +275,11 @@ def build_ui():
 def start():
     """Cold-start entry used by ``main.py``."""
     global _started
-    import display_driver
+    from appdev import lvgl
+    app = lvgl.start()
 
     _user_pkgs_dir()
     if not _started:
         build_ui()
         _started = True
-    display_driver.app.run()
+    app.run()

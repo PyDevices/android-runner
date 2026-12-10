@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Brad Barnett
 #
 # SPDX-License-Identifier: MIT
-"""python-for-android recipe: omnipython-desktop (ships board_config/usdl2)."""
+"""python-for-android recipe: omnipython-desktop (ships board_config/_sdl2)."""
 
 from pythonforandroid.recipe import PyProjectRecipe
 
