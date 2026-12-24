@@ -14,6 +14,7 @@ import java.util.ArrayDeque;
 public class MidiTap extends MidiReceiver {
     private static final int LIMIT = 4096;
     private final ArrayDeque<byte[]> queue = new ArrayDeque<>();
+    private int dropped = 0;
 
     @Override
     public void onSend(byte[] data, int offset, int count, long timestamp) {
@@ -22,7 +23,16 @@ public class MidiTap extends MidiReceiver {
         synchronized (queue) {
             if (queue.size() < LIMIT) {
                 queue.add(copy);
+            } else {
+                dropped++;
             }
+        }
+    }
+
+    /** How many chunks were dropped because Python wasn't reading. */
+    public int dropped() {
+        synchronized (queue) {
+            return dropped;
         }
     }
 
