@@ -40,8 +40,10 @@ android.bootstrap = sdl2
 # Bluetooth LE as a central: SCAN and CONNECT from Android 12 (API 31); before
 # that BLUETOOTH, BLUETOOTH_ADMIN and a location permission, which bleak asks
 # for on every version. All are asked for at run time, when a program first
-# opens the radio.
-android.permissions = INTERNET,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,POST_NOTIFICATIONS,WAKE_LOCK,BLUETOOTH_SCAN,BLUETOOTH_CONNECT,(name=android.permission.BLUETOOTH;maxSdkVersion=30),(name=android.permission.BLUETOOTH_ADMIN;maxSdkVersion=30),ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION
+# opens the radio. MODIFY_AUDIO_SETTINGS is a normal permission, granted at
+# install: audiodev's sound picker needs it to send the phone's sound to a
+# speaker, headset or Bluetooth device.
+android.permissions = INTERNET,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,POST_NOTIFICATIONS,WAKE_LOCK,MODIFY_AUDIO_SETTINGS,BLUETOOTH_SCAN,BLUETOOTH_CONNECT,(name=android.permission.BLUETOOTH;maxSdkVersion=30),(name=android.permission.BLUETOOTH_ADMIN;maxSdkVersion=30),ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION
 # Keep-alive service so USAGE_MEDIA OpenSL is not silenced when hardened.
 services = mediaplayback:./services/mediaplayback.py:foreground:foregroundServiceType=mediaPlayback
 # Keep local SDK/NDK; do not re-run sdkmanager updates every build.

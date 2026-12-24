@@ -15,7 +15,7 @@ larger than a fix.
 | [`p4a_app/boot.py`](p4a_app/boot.py) | Runtime setup and staged-program entrypoint. |
 | [`p4a_app/stdio_sidecar.py`](p4a_app/stdio_sidecar.py) | Loopback stdio and REPL bridge. |
 | [`p4a_app/main.py`](p4a_app/main.py) and `launcher.py` | Bundled default home application. |
-| [`p4a_app/session.py`](p4a_app/session.py) and `p4a_java/` | Runs a launcher button's example in a fresh process. |
+| [`p4a_app/session.py`](p4a_app/session.py) and `p4a_java/` | Runs a launcher button's example in a fresh process. `p4a_java/org/pydevices/runner/MidiTap.java` holds the MIDI a device sends until `midiports.android` reads it; that class name is what the module loads, and android-template carries the same file. |
 | `p4a_recipes/` | python-for-android recipes for OmniPython packages. |
 | [`scripts/p4a_hook.py`](scripts/p4a_hook.py) and [`scripts/patch_p4a_boot_entrypoint.py`](scripts/patch_p4a_boot_entrypoint.py) | Patch the built dist so the Activity starts `boot.py`. |
 | [`scripts/test_desktop.sh`](scripts/test_desktop.sh) | Short desktop smoke of `boot.py` to `main.py`. |
