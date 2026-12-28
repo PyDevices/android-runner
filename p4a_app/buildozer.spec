@@ -16,7 +16,7 @@ version = 0.3.0
 # refuses a dev or rc suffix. A dev or rc build takes its final's code, so the
 # final installs over it. The release workflow checks this line against
 # `version` before it builds.
-android.numeric_version = 1024210
+android.numeric_version = 1024300
 android.debuggable = 1
 # Standalone LVGL launcher + baked PyPI stack. Native: pygraphics /
 # omnipython-lvgl Android wheels. omnipython-desktop ships usdl2 + board_config;
